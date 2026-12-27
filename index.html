@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halfleaf for Mac</title>
-<meta name="description" content="Halfleaf is a fast, native text and code editor for the Mac. In development for macOS 26 and later.">
+<meta name="description" content="Halfleaf is a professional Mac text editor for people who work with text, data and websites. In development for macOS 26 and later.">
 <link rel="canonical" href="https://samstadt.github.io/halfleaf/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://samstadt.github.io/halfleaf/">
 <meta property="og:title" content="Halfleaf for Mac">
-<meta property="og:description" content="A fast, native text and code editor for the Mac. In development for macOS 26 and later.">
-<meta property="og:image" content="https://samstadt.github.io/halfleaf/compare.png">
+<meta property="og:description" content="The power of a professional Mac text editor, for people who work with text, data and websites.">
+<meta property="og:image" content="https://samstadt.github.io/halfleaf/pattern-lab.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%232A49A8'/%3E%3Cpath d='M462 168a220 220 0 0 0-220 220v332a72 72 0 0 0 72 72h148z' fill='%23fff'/%3E%3Cpath d='M562 168h148a72 72 0 0 1 72 72v332a220 220 0 0 1-220 220z' fill='%23fff' fill-opacity='.35'/%3E%3Crect x='480' y='268' width='64' height='620' rx='32' fill='%238FB0FF'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f18);--ink:light-dark(#14182a,#eef1fb);--soft:light-dark(#555c72,#a7aec4);--line:light-dark(#dde1ee,#2a3044);--field:light-dark(#f2f4fb,#161b2a);--accent:light-dark(#2340a0,#9db4ff);--on:light-dark(#fff,#0c0f18);--mark:light-dark(#f7e6b4,#54430f);--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
@@ -42,7 +42,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin-top:28px}
 .pill{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:24px;background:#fff;color:#1c3488;font-weight:600;text-decoration:none}
 .pill:hover{background:#e6ecff}
-.go span{color:#dbe4ff;font-size:15px}
+.go span,.price{color:#dbe4ff;font-size:15px}.price{margin-top:14px}
 
 .split{--x:42%;position:relative;max-width:1080px;margin-inline:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .win{display:grid;grid-template-columns:180px 1fr;height:clamp(400px,46vw,520px);border-radius:16px;overflow:hidden;background:var(--page);color:var(--t);font-size:13px;line-height:20px;box-shadow:0 30px 70px #0a1547a0}
@@ -123,9 +123,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #ffffff
   <div class="in">
     <nav aria-label="Main"><b><svg aria-hidden="true"><use href="#leaf"/></svg>Halfleaf</b><a href="#features">Features</a><a href="#speed">Speed</a><a href="#editions">Editions</a><a href="#questions">Questions</a></nav>
     <div class="top">
-      <h1>A fast, quiet text editor for the Mac</h1>
-      <p class="lead">Halfleaf is built for code, notes and very large files. It opens to a blank page, and the tools appear when you ask for them.</p>
-      <div class="go"><a class="pill" href="#features">See what it does</a><span>In development for macOS 26 and later</span></div>
+      <h1>The power of a professional Mac text editor, for $39.99 once</h1>
+      <p class="lead">Halfleaf is for people who work with text, data and websites. Find anything from one bar, preview a stack of changes before you apply them, and watch a search pattern work as you write it.</p>
+      <div class="go"><a class="pill" href="#features">See what it does</a><span>In development for Macs with Apple silicon and macOS 26 or later</span></div>
+      <p class="price">Planned App Store price, with no subscription. $29.99 for about the first month.</p>
     </div>
     <div class="split" id="split">
       <div class="win day" id="day"></div>
@@ -156,14 +157,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #ffffff
   </div>
 </div></section>
 
-<section class="band dark"><div class="in">
-  <h2>Every difference, side by side</h2>
-  <p class="lead">Compare two files, two folders, or a file with an earlier version. Changed words stand out, and arrows carry a change either way.</p>
+<section class="band dark" id="patterns"><div class="in">
+  <h2>Patterns you can watch working</h2>
+  <p class="lead">Search patterns are powerful and easy to get wrong. Pattern Lab shows each match, its captured groups and the replacement while you type, so you know what will change before you use it.</p>
   <div class="shots">
-    <figure><img src="compare.png" width="1280" height="800" alt="Halfleaf comparing two versions of a Swift file. Changed lines are connected by curved bands with arrow buttons."></figure>
+    <figure><img src="pattern-lab.png" width="1280" height="832" alt="Pattern Lab with a regular expression, three highlighted matches and their captured groups."></figure>
     <div class="two">
-      <div><h2>Patterns you can watch working</h2><p class="lead">Pattern Lab shows each match, its captured groups and the replacement while you write a regular expression.</p></div>
-      <figure><img src="pattern-lab.png" width="1280" height="832" loading="lazy" alt="Pattern Lab with a regular expression, three highlighted matches and their captured groups."></figure>
+      <div><h2>Every difference, side by side</h2><p class="lead">Compare two files, two folders, or a file with an earlier version. Changed words stand out, and arrows carry a change either way.</p></div>
+      <figure><img src="compare.png" width="1280" height="800" loading="lazy" alt="Halfleaf comparing two versions of a Swift file. Changed lines are connected by curved bands with arrow buttons."></figure>
     </div>
   </div>
 </div></section>
@@ -212,7 +213,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #ffffff
   <div>
     <details open><summary>When can I get it?</summary><p>There is no release date yet. Every feature on this page is built. Final checks and preparing for release come next.</p></details>
     <details><summary>What does it cost?</summary><p>The plan for the App Store is $39.99, paid once, with no subscription. For about the first month it will be $29.99. Those are US prices. The price of the direct download will be announced later.</p></details>
-    <details><summary>Will it run on my Mac?</summary><p>Halfleaf needs macOS 26 or later and a Mac with Apple silicon.</p></details>
+    <details><summary>Is Halfleaf right for me?</summary><p>It’s made for working with text, data and websites: cleaning up lists, searching many files, editing pages and reading large logs. It handles code well too, but it has no debugger and no large library of extensions. If you depend on those to build software, a full development tool will suit you better.</p></details>
+    <details><summary>Does the App Store version do everything?</summary><p>Nearly. The first one leaves out language servers, which give smarter help with code, such as finding definitions and renaming across files. The direct version includes them. The table above shows the other differences.</p></details>
+    <details><summary>Will it run on my Mac?</summary><p>You need macOS 26 or later and a Mac with Apple silicon. Intel Macs aren’t supported.</p></details>
     <details><summary>What do I need for Git?</summary><p>Halfleaf uses the Git that comes with Apple’s developer tools. Everything else works without them.</p></details>
   </div>
 </div></section>
@@ -295,16 +298,16 @@ $('steps').onchange = run
 run()
 
 const list = [
-  ['27 languages', 'Colors, folding, symbols and completion, from Swift and Python to SQL, Markdown and TeX. You can add your own.'],
+  ['Tools for websites', 'Expand short forms into tags, tidy a page, catch common mistakes, and review the list of changes before you deploy.'],
+  ['Live preview', 'See Markdown, HTML, CSV and TSV as you write, in Halfleaf or in your browser. Export a page as HTML.'],
+  ['Files on servers', 'Connect over SFTP, FTP or FTPS to browse folders, and open, save, rename or delete files.'],
+  ['Large files', 'Files of a gigabyte open, with brief pauses if your Mac is busy. You can read bytes, look into archives and follow a growing log.'],
   ['Many cursors', 'Edit in several places at once, select columns, and type down a whole block.'],
   ['Projects', 'Open a folder and work. Search across folders, archives and open documents, and preview every replacement.'],
+  ['27 languages', 'Colors, folding, symbols and completion, from Swift and Python to SQL, Markdown and TeX. You can add your own.'],
   ['Git where you write', 'Changes show beside the lines. Commit, stash, switch branches, push and pull, and see who wrote a line.'],
-  ['Language servers', 'Issues, fixes, definitions and renaming across files, with the servers you already have.'],
+  ['Language servers', 'Issues, fixes, definitions and renaming across files, with servers you already have. Not in the first App Store version.'],
   ['Your work comes back', 'After a crash or a restart, Halfleaf brings back windows, unsaved text and your place in it.'],
-  ['Large files', 'Files of a gigabyte open, with brief pauses if your Mac is busy. You can read bytes, look into archives and follow a growing log.'],
-  ['Files on servers', 'Connect over SFTP, FTP or FTPS to browse folders, and open, save, rename or delete files.'],
-  ['Live preview', 'See Markdown, HTML, CSV and TSV as you write, in Halfleaf or in your browser. Export a page as HTML.'],
-  ['Tools for websites', 'Expand short forms into tags, tidy a page, catch common mistakes, and review the list of changes before you deploy.'],
   ['Automation', 'Drive Halfleaf from the command line, AppleScript or Shortcuts, or record your actions and play them back.'],
   ['Scripts and Consoles', 'Run a script from the page, or keep a Console open as a document for commands and their output.'],
   ['AI chat', 'Hold a conversation in a document, with Anthropic, an OpenAI-compatible service or Ollama.'],
