@@ -241,7 +241,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #262d44
 
 <header class="band hero night">
   <div class="in">
-    <h1><span>See the change</span> <span><mark>before you make it.</mark></span></h1>
+    <h1><span>Preview every edit</span> <span><mark>before you apply it.</mark></span></h1>
     <p class="lead">Halfleaf brings the power of a professional Mac text editor to people who work with text, data and websites. Stack up changes, test a search pattern or replace across a whole project, and see the result first.</p>
     <p class="status"><b>In development</b> for Macs with Apple silicon and macOS 26 or later.<br>Planned App Store price: $39.99 once, with no subscription. $29.99 for about the first month.</p>
 
@@ -249,12 +249,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #262d44
       <div class="win" id="win">
         <div class="side" aria-hidden="true">
           <div class="dots"><i></i><i></i><i></i></div>
-          <p class="h">Open</p><p id="f0" class="on">Tides.swift</p><p id="f1">stations.txt</p><p id="f2">tides.log</p>
+          <p class="h">Open</p><p id="f0">Tides.swift</p><p id="f1" class="on">stations.txt</p><p id="f2">tides.log</p>
           <p class="h">Harbor</p><p>Sources</p><p class="d">Tides.swift</p><p class="d">Board.swift</p><p>Tests</p><p class="d">TideTests.swift</p><p>README.md</p>
           <p class="h">Library</p><p>Quick Page</p>
         </div>
         <div class="main">
-          <div class="scene" id="scene0">
+          <div class="scene" id="scene0" hidden>
             <div class="code" id="code" aria-hidden="true"></div>
             <div class="focus">
               <label for="find"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4 4"/></svg><input id="find" value="ti" placeholder="Try “sort”, “tide” or 12" autocomplete="off" spellcheck="false" aria-label="Try the Focus Bar"></label>
@@ -262,7 +262,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #262d44
               <ul id="found"></ul>
             </div>
           </div>
-          <div class="scene" id="scene1" hidden>
+          <div class="scene" id="scene1">
             <div class="sheet">
               <div class="steps" id="steps">
                 <h3>Transform text</h3>
@@ -289,12 +289,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #262d44
           </div>
         </div>
       </div>
-      <div class="cap"><div class="seg" role="group" aria-label="Choose a sample"><button type="button" data-go="0" aria-pressed="true">Focus Bar</button><button type="button" data-go="1" aria-pressed="false">Transform</button><button type="button" data-go="2" aria-pressed="false">Pattern Lab</button></div><button type="button" id="tour">Play the tour</button><p>A working sample that runs in your browser. Click into it to try it yourself.</p></div>
+      <div class="cap"><div class="seg" role="group" aria-label="Choose a sample"><button type="button" data-go="1" aria-pressed="true">Transform</button><button type="button" data-go="2" aria-pressed="false">Pattern Lab</button><button type="button" data-go="0" aria-pressed="false">Focus Bar</button></div><button type="button" id="tour">Play the tour</button><p>A working sample that runs in your browser. Click into it to try it yourself.</p></div>
 
       <div class="chs">
-        <div class="ch on"><p class="eye">Focus Bar <kbd>⌘K</kbd></p><h2><button type="button" data-go="0" aria-pressed="true">One bar finds everything</button></h2><p>Press ⌘K and type. The Focus Bar opens files, runs commands, and jumps to symbols and lines. When you search for text, the same bar holds find and replace. ⌘K works on this page too.</p></div>
-        <div class="ch"><p class="eye">Transform <kbd>⌥⌘T</kbd></p><h2><button type="button" data-go="1" aria-pressed="false">See the result before you apply it</button></h2><p>Sort, number, rewrap, change case or clean up. Stack the steps in one sheet with a live preview, then save them as a Recipe for a selection, a file or a whole project. Undo takes it all back in one step.</p></div>
+        <div class="ch on"><p class="eye">Transform <kbd>⌥⌘T</kbd></p><h2><button type="button" data-go="1" aria-pressed="true">See the result before you apply it</button></h2><p>Sort, number, rewrap, change case or clean up. Stack the steps in one sheet with a live preview, then save them as a Recipe for a selection, a file or a whole project. Undo takes it all back in one step.</p></div>
         <div class="ch"><p class="eye">Pattern Lab</p><h2><button type="button" data-go="2" aria-pressed="false">Patterns you can watch working</button></h2><p>Search patterns are powerful and easy to get wrong. Pattern Lab shows each match, its captured groups and the replacement while you type, so you know what will change before you use it.</p></div>
+        <div class="ch"><p class="eye">Focus Bar <kbd>⌘K</kbd></p><h2><button type="button" data-go="0" aria-pressed="false">One bar finds everything</button></h2><p>Press ⌘K and type. The Focus Bar opens files, runs commands, and jumps to symbols and lines. When you search for text, the same bar holds find and replace. ⌘K works on this page too.</p></div>
       </div>
     </div>
   </div>
@@ -523,22 +523,23 @@ const tour = [   // each step is a wait in milliseconds, then what happens
   () => ['sort', '12', 'ti'].flatMap(q => [[700, () => { kind = 'All'; find.value = ''; show() }], hold(400), ...typing(find, q, show, 140), hold(1700)]),
   () => [[0, () => { boxes.forEach(b => b.checked = false); run() }], ...boxes.map(b => [1300, () => { b.checked = true; run() }]), hold(2600)],
   () => [[0, () => { pat.value = rep.value = ''; lab() }], hold(600), ...typing(pat, P, lab, 70), hold(700), ...typing(rep, R, lab, 130), hold(3200)]]
-let at = 0, timer = 0, playing = false, seen = false
+const order = [1, 2, 0]   // Transform first, then Pattern Lab, then the Focus Bar
+let at = order[0], timer = 0, playing = false, seen = false
 const go = n => {
   at = n
   scenes.forEach((s, i) => s.hidden = i != n)
-  chs.forEach((c, i) => c.classList.toggle('on', i == n))
+  chs.forEach((c, i) => c.classList.toggle('on', order[i] == n))
   gos.forEach(b => b.setAttribute('aria-pressed', b.dataset.go == n))
   for (let i = 0; i < 3; i++) $('f' + i).classList.toggle('on', i == n)
 }
 const start = () => {
   clearTimeout(timer)
-  const list = tour[at](), ch = chs[at]
+  const list = tour[at](), ch = chs[order.indexOf(at)]
   ch.style.setProperty('--t', list.reduce((t, s) => t + s[0], 0) + 'ms')
   ch.classList.remove('on'); void ch.offsetWidth; ch.classList.add('on')   // restarts the progress line
   let i = 0
   const next = () => {
-    if (i == list.length) { go((at + 1) % 3); start(); return }
+    if (i == list.length) { go(order[(order.indexOf(at) + 1) % 3]); start(); return }
     const [ms, fn] = list[i++]
     if (ms) timer = setTimeout(() => { fn(); next() }, ms); else { fn(); next() }
   }
@@ -562,7 +563,7 @@ addEventListener('keydown', e => {   // ⌘K opens the Focus Bar sample
   win.scrollIntoView({ block: 'center' }); find.focus({ preventScroll: true }); find.select()
 })
 rest.forEach(f => f())
-go(0)
+go(at)
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (playing) seen ? start() : clearTimeout(timer) }, { threshold: .3 }).observe(win)
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) set(true)
 
